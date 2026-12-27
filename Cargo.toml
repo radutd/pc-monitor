@@ -1,0 +1,28 @@
+[package]
+name = "pc-monitor"
+version = "1.4.0"
+edition = "2021"
+
+[dependencies]
+eframe = { version = "0.38", default-features = false, features = ["glow", "default_fonts", "x11"] }
+serde_json = "1"
+sysinfo = "0.40"
+chrono = { version = "0.4", default-features = false, features = ["clock"] }
+ureq = { version = "3", default-features = false }
+image = { version = "0.25", default-features = false, features = ["png"] }
+
+zip = { version = "8", default-features = false, features = ["deflate"] }
+
+[target.'cfg(windows)'.dependencies]
+rfd = "0.17"
+
+[build-dependencies]
+winresource = "0.1"
+chrono = { version = "0.4", default-features = false, features = ["clock"] }
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+strip = true
+panic = "abort"
